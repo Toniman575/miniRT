@@ -6,11 +6,11 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 17:57:20 by asadik            #+#    #+#             */
-/*   Updated: 2026/11/25 18:06:03 by asadik           ###   ########.fr       */
+/*   Updated: 2026/11/29 15:57:49 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <math.h>
+#include "color.h"
 
 #include "utils.h"
 #include "config.h"
@@ -41,6 +41,7 @@ static double	light_intensity(t_state *state, t_option *option, t_ray ray)
 	t_ray			ray_to_light;
 	double			len;
 	double			intensity;
+	double light_ratio = state->ambient.brightness + state->light.brightness;
 
 	x = option->value.intersection;
 	ray_to_light.origin = x.hitpoint;
@@ -49,12 +50,10 @@ static double	light_intensity(t_state *state, t_option *option, t_ray ray)
 	ray_to_light.dir = vec3_normalize(ray_to_light.dir);
 	intensity = vec3_dot(get_normal_facing_ray(x, ray), ray_to_light.dir);
 	if (intensity < EPSILON)
-		return (state->ambient.brightness);
+		return (0.);
 	if (is_occluded(state, ray_to_light, len))
-		return (state->ambient.brightness);
-	intensity *= state->light.brightness;
-	intensity = fmax(0., intensity) + state->ambient.brightness;
-	intensity = fmin(1., intensity);
+		return (0.);
+	intensity *= state->light.brightness / light_ratio;
 	return (intensity);
 }
 
@@ -65,6 +64,8 @@ t_xcolor	x_color_from_color(t_color color)
 		| (t_xcolor)color.b);
 }
 
+
+
 t_xcolor	get_color_from_ray(t_state *state, t_option option, t_ray ray)
 {
 	t_color	color;
@@ -74,9 +75,17 @@ t_xcolor	get_color_from_ray(t_state *state, t_option option, t_ray ray)
 		return (0);
 	color = option.value.intersection.object->color;
 	intensity = light_intensity(state, &option, ray);
+	double light_ratio = state->ambient.brightness + state->light.brightness;
+	double a_r = ((double)state->ambient.color.r / 255.) * (state->ambient.brightness / light_ratio);
+	double a_g = ((double)state->ambient.color.g / 255.) * (state->ambient.brightness / light_ratio);
+	double a_b = ((double)state->ambient.color.b / 255.) * (state->ambient.brightness / light_ratio);
+	double l_r = ((double)state->light.color.r / 255.) * intensity;
+	double l_g = ((double)state->light.color.g / 255.) * intensity;
+	double l_b = ((double)state->light.color.b / 255.) * intensity;
+	t_color light_color = new_color(
+	(a_r + l_r) * color.r,
+	(a_g + l_g) * color.g,
+	(a_b + l_b) * color.b);
 	return (x_color_from_color(
-			new_color(
-				color.r * intensity,
-				color.g * intensity,
-				color.b * intensity)));
+		light_color));
 }

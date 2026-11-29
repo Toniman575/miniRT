@@ -6,13 +6,14 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 14:09:53 by asadik            #+#    #+#             */
-/*   Updated: 2026/11/25 18:15:59 by asadik           ###   ########.fr       */
+/*   Updated: 2026/11/29 15:51:13 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <mlx.h>
 #include <X11/X.h>
 
+#include "color.h"
 #include "config.h"
 #include "state.h"
 #include "utils.h"
@@ -64,10 +65,12 @@ void	init_dummy(t_state *state)
 	};
 	state->redraw = true;
 	state->light = (t_light){
-		.pos = new_vec3(2, 0., 4.),
+		.pos = new_vec3(1, 0., 7.),
 		.brightness = 1.,
 	};
-	state->ambient.brightness = 0.2;
+	state->light.color = new_color(255, 255, 255);
+	state->ambient.brightness = 0.3;
+	state->ambient.color = new_color(255, 255, 255);
 	idx = get_idx_from_offset(&state->objects,
 		arena_alloc(&state->objects, 7 * sizeof(t_object), _Alignof(t_object)));
 	objects = (t_object *)state->objects.buf;
@@ -90,7 +93,7 @@ void	init_dummy(t_state *state)
 	objects[idx + 2].shape[0].type = SHAPE_SPHERE;
 	objects[idx + 2].shape[0].data.sphere.center = new_world_coord(0., 0., 0.);
 	objects[idx + 2].shape[0].data.sphere.radius = 50.;
-	objects[idx + 2].color = new_color(255, 165, 0);
+	objects[idx + 2].color = new_color(255, 165, 255);
 	objects[idx + 3].type = OBJ_PLANE;
 	objects[idx + 3].shape[0].type = SHAPE_PLANE;
 	objects[idx + 3].shape[0].data.plane.dir = vec3_normalize(new_vec3(0., 1., 0.));
