@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 14:22:14 by asadik            #+#    #+#             */
-/*   Updated: 2026/11/25 17:29:09 by asadik           ###   ########.fr       */
+/*   Updated: 2026/11/30 18:47:17 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,8 @@ void	render(t_state *state)
 	current.y = -1;
 	while (++current.y < state->img.dim.height)
 	{
-		row = vec3_add(state->camera.viewport.top_left, vec3_mult(state->camera.viewport.sy, current.y));
+		row = vec3_add(state->camera.viewport.top_left,
+				vec3_mult(state->camera.viewport.sy, current.y));
 		current.x = -1;
 		while (++current.x < state->img.dim.width)
 		{

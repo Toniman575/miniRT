@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:21:45 by asadik            #+#    #+#             */
-/*   Updated: 2026/11/18 15:27:03 by asadik           ###   ########.fr       */
+/*   Updated: 2026/11/30 18:25:47 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include <stdint.h>
 
-typedef uint8_t		t_color_component;
+typedef double		t_color_component;
 typedef uint32_t	t_xcolor;
 
 typedef struct s_color

@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 14:09:53 by asadik            #+#    #+#             */
-/*   Updated: 2026/11/29 15:51:13 by asadik           ###   ########.fr       */
+/*   Updated: 2026/11/30 18:46:10 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,9 +68,15 @@ void	init_dummy(t_state *state)
 		.pos = new_vec3(1, 0., 7.),
 		.brightness = 1.,
 	};
-	state->light.color = new_color(255, 255, 255);
+	state->light.color = new_color(1., 1., 1.);
 	state->ambient.brightness = 0.3;
-	state->ambient.color = new_color(255, 255, 255);
+	state->ambient.color = new_color(1., 1., 1.);
+	double light_ratio = state->light.brightness + state->ambient.brightness;
+	if (light_ratio >= 1.)
+	{
+		state->light.brightness /= light_ratio;
+		state->ambient.brightness /= light_ratio;
+	}
 	idx = get_idx_from_offset(&state->objects,
 		arena_alloc(&state->objects, 7 * sizeof(t_object), _Alignof(t_object)));
 	objects = (t_object *)state->objects.buf;
@@ -78,7 +84,7 @@ void	init_dummy(t_state *state)
 	objects[idx].shape[0].type = SHAPE_SPHERE;
 	objects[idx].shape[0].data.sphere.center = new_world_coord(-3., 0., 5.);
 	objects[idx].shape[0].data.sphere.radius = 1.;
-	objects[idx].color = new_color(255, 0, 0);
+	objects[idx].color = new_color(1., 0., 0.);
 	objects[idx + 1].type = OBJ_SPHERE;
 	objects[idx + 1].shape[0].type = SHAPE_SPHERE;
 	objects[idx + 1].shape[0].data.sphere.center = new_world_coord(3., 0., 5.);
@@ -88,22 +94,22 @@ void	init_dummy(t_state *state)
 	objects[idx + 1].shape[0].clip[0].shape->type = SHAPE_PLANE;
 	objects[idx + 1].shape[0].clip[0].shape->data.plane.pos = new_world_coord(3., 0., 5.5);;
 	objects[idx + 1].shape[0].clip[0].shape->data.plane.dir = vec3_normalize(new_world_coord(1., 0., 0.));
-	objects[idx + 1].color = new_color(0, 255, 0);
+	objects[idx + 1].color = new_color(0., 1., 0.);
 	objects[idx + 2].type = OBJ_SPHERE;
 	objects[idx + 2].shape[0].type = SHAPE_SPHERE;
 	objects[idx + 2].shape[0].data.sphere.center = new_world_coord(0., 0., 0.);
 	objects[idx + 2].shape[0].data.sphere.radius = 50.;
-	objects[idx + 2].color = new_color(255, 165, 255);
+	objects[idx + 2].color = new_color(1., 0.5, 1.);
 	objects[idx + 3].type = OBJ_PLANE;
 	objects[idx + 3].shape[0].type = SHAPE_PLANE;
 	objects[idx + 3].shape[0].data.plane.dir = vec3_normalize(new_vec3(0., 1., 0.));
 	objects[idx + 3].shape[0].data.plane.pos = new_world_coord(0., -3., 0.);
-	objects[idx + 3].color = new_color(0, 0, 255);
+	objects[idx + 3].color = new_color(0., 0., 1.);
 	objects[idx + 4].type = OBJ_PLANE;
 	objects[idx + 4].shape[0].type = SHAPE_PLANE;
 	objects[idx + 4].shape[0].data.plane.dir = vec3_normalize(new_vec3(0., -1., 0.));
 	objects[idx + 4].shape[0].data.plane.pos = new_world_coord(0., 3., 0.);
-	objects[idx + 4].color = new_color(0, 0, 255);
+	objects[idx + 4].color = new_color(0., 0., 1.);
 	double	height;
 	height = 3.;
 	objects[idx + 5].type = OBJ_CYLINDER;
@@ -133,7 +139,7 @@ void	init_dummy(t_state *state)
 	objects[idx + 5].shape[1].clip[0].shape = &objects[idx + 5].shape[0];
 	objects[idx + 5].shape[2].clip[0].type = CT_NEG;
 	objects[idx + 5].shape[2].clip[0].shape = &objects[idx + 5].shape[0];
-	objects[idx + 5].color = new_color(165, 165, 255);
+	objects[idx + 5].color = new_color(0.5, 0.5, 1.);
 }
 
 void	init_arena(t_state *state)
