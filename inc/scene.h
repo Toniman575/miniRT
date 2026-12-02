@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:01:37 by asadik            #+#    #+#             */
-/*   Updated: 2026/11/25 14:21:54 by asadik           ###   ########.fr       */
+/*   Updated: 2026/12/02 15:30:14 by sancuta          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ typedef struct s_viewport
 typedef struct s_camera
 {
 	t_world_coord	pos;
-	t_quaternion	rotation;
+	t_vec3			dir;
+//	t_quaternion	rotation;
 	double			pan_speed;
 	double			rot_speed;
 	t_fov			fov;

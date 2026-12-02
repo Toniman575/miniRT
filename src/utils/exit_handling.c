@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:21:17 by sancuta           #+#    #+#             */
-/*   Updated: 2026/11/20 15:10:27 by asadik           ###   ########.fr       */
+/*   Updated: 2026/12/02 11:55:10 by sancuta          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 
 void	cleanup(t_state *state)
 {
+	if (!state)
+		return ;
 	if (state->img.ptr)
 		mlx_destroy_image (state->mlx_ptr, state->img.ptr);
 	if (state->win.ptr)
