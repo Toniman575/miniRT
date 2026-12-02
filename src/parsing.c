@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 21:38:43 by sancuta           #+#    #+#             */
-/*   Updated: 2026/12/02 16:46:14 by sancuta          ###   ########.fr       */
+/*   Updated: 2026/12/02 18:41:43 by sancuta          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ void	parse_ambient(t_state *state, char **line, uint8_t *mask)
 	state->ambient.color.g = (double)parse_int(state, line, 0, 255);
 	*line = expect_char(state, line, ',');
 	state->ambient.color.b = (double)parse_int(state, line, 0, 255);
-	while (ft_isblank(*line))
+	while (ft_isblank(**line))
 		++*line;
 	*line = expect_char_type(state, line, ft_isnewline);
 }
@@ -125,7 +125,7 @@ void	parse_camera(t_state *state, char **line, uint8_t *mask)
 	state->camera.dir.z = parse_double(state, line, -1., 1.);
 	*line = expect_char_type(state, line, ft_isblank);
 	state->camera.fov = (double)parse_int(state, line, 0, 180);
-	while (ft_isblank(*line))
+	while (ft_isblank(**line))
 		++*line;
 	*line = expect_char_type(state, line, ft_isnewline);
 }
@@ -154,18 +154,17 @@ void	parse_light(t_state *state, char **line, uint8_t *mask)
 
 void	parse_scene(t_state *state, char *path)
 {
-	int		fd;
 	char	*line;
 	char	*cur;
 	uint8_t	mask;		// 0b00000 0 0 0
 						//         L C A
-	fd = ft_open(state, path, O_RDONLY);
+	state->scene_fd = ft_open(state, path, O_RDONLY);
 	mask = 0;
 	while (true)
 	{
-		line = get_next_line(fd);
+		line = get_next_line(state->scene_fd);
 		if (!line)
-			return ;
+			break ;
 		cur = line;
 		while (ft_isblank(*cur))
 			++cur;
@@ -195,6 +194,6 @@ void	parse_scene(t_state *state, char *path)
 		}
 		free(line);
 	}
+	close(state->scene_fd);
+	state->scene_fd = -1;
 }
-
-

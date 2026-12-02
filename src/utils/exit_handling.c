@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:21:17 by sancuta           #+#    #+#             */
-/*   Updated: 2026/12/02 11:55:10 by sancuta          ###   ########.fr       */
+/*   Updated: 2026/12/02 18:38:56 by sancuta          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void	cleanup(t_state *state)
 		mlx_destroy_display(state->mlx_ptr);
 		free(state->mlx_ptr);
 	}
+	if (scene_fd != -1)
+		close(fd);
 	arena_free(&state->objects);
 	get_next_line(-255);
 }
